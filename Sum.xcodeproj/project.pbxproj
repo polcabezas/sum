@@ -59,6 +59,7 @@
 		6B3218AC467EF24D6D21729C /* SumStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D28F7E8C6F090B45337F7601 /* SumStore.swift */; };
 		701B1B0A4E495D9CE07C2111 /* GlassButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A79919CB1C384F3E9D7325E /* GlassButton.swift */; };
 		712FBFFAE4BD797D0FC6157D /* BriefView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4067E5EEA782B544627B2C33 /* BriefView.swift */; };
+		72AC6CD1E46F5F9D47AAA9C3 /* DemoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = F89F9BD8849498757B9660EC /* DemoMode.swift */; };
 		743619D0801F37E6A0385B3B /* GoogleCalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F337C7659FE95DC2ADA51594 /* GoogleCalendarService.swift */; };
 		74541DB240836852297766A4 /* blocked.html in Resources */ = {isa = PBXBuildFile; fileRef = 7C4D450B492A0D226407025E /* blocked.html */; };
 		774072465DB5D133B96322D5 /* ScreenLogReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AF8D2DFF8DEB8274ED64602 /* ScreenLogReader.swift */; platformFilters = (macos, ); };
@@ -236,6 +237,7 @@
 		F337C7659FE95DC2ADA51594 /* GoogleCalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleCalendarService.swift; sourceTree = "<group>"; };
 		F4178669E6E43AEFCF9F8251 /* BriefModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefModel.swift; sourceTree = "<group>"; };
 		F6315CFB4EE6BD7CDF5E9FFB /* WeekdayPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekdayPicker.swift; sourceTree = "<group>"; };
+		F89F9BD8849498757B9660EC /* DemoMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoMode.swift; sourceTree = "<group>"; };
 		FAE09BDA80987D702B157668 /* RootNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootNavigationView.swift; sourceTree = "<group>"; };
 		FBCBFBCFEC5844A80ABD3F8E /* Travel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Travel.swift; sourceTree = "<group>"; };
 		FF8783FDF6E1E34CB3E2579D /* SessionDayCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDayCache.swift; sourceTree = "<group>"; };
@@ -325,6 +327,7 @@
 			isa = PBXGroup;
 			children = (
 				3B95C9507C63ACF0076E0922 /* BlockedAttemptsStore.swift */,
+				F89F9BD8849498757B9660EC /* DemoMode.swift */,
 				0CE64DD98EEF23EF7075E094 /* DeviceIdentity.swift */,
 				E7277D6EDEE078EDB4C87271 /* FocusEntryStore.swift */,
 				A20DFC438302F49325887CD9 /* LegacyMigration.swift */,
@@ -717,6 +720,7 @@
 				77B5359EAB2C6C04BB7527CB /* DailyCoachCard.swift in Sources */,
 				B0B56E62BF1A2348E32A3118 /* DashboardState.swift in Sources */,
 				C1490F09245DF70F4A848225 /* DayStatusButton.swift in Sources */,
+				72AC6CD1E46F5F9D47AAA9C3 /* DemoMode.swift in Sources */,
 				BBE333EDE8A74CA2CDD29956 /* DesignSystem.swift in Sources */,
 				96A3994B611A1B0BB0E34E25 /* DeviceIdentity.swift in Sources */,
 				5DB47044228CE9324B0AB3CF /* DevicesAndSettingsView.swift in Sources */,
