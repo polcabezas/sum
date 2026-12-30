@@ -1,0 +1,23 @@
+# Xcode & SwiftPM
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+build/
+Local.xcconfig
+Config/Local.xcconfig
+.claude/worktrees/
+# Google OAuth client ID (see docs/google-calendar-setup.md); the .example next to it is committed.
+Config/Google.xcconfig

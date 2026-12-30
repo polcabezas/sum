@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blocked.</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { display: flex; align-items: center; justify-content: center; padding: 0 24px; box-sizing: border-box; }
+  main { width: 100%; max-width: 560px; text-align: center; }
+  h1 { margin: 0; font-size: clamp(56px, 12vw, 96px); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; }
+  p { margin: 22px 0 0; font-size: 18px; line-height: 1.45; color: #98989e; }
+  button { width: 100%; height: 56px; margin-top: 40px; border: 0; border-radius: 9999px; background: #fff; color: #000; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+<main>
+  <h1>blocked.</h1>
+  <p>this site is off the table during your work block.</p>
+  <button onclick="window.close(); setTimeout(function () { location.replace('about:blank'); }, 100)">back to work.</button>
+</main>
+</body>
+</html>

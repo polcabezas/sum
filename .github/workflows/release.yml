@@ -1,0 +1,92 @@
+name: Release macOS DMG
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and attach the macOS DMG to (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos-dmg:
+    runs-on: macos-26
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Run SumCore tests
+        run: |
+          cd Packages/SumCore
+          swift test
+
+      - name: Build macOS Release app
+        run: |
+          xcodebuild \
+            -project Sum.xcodeproj \
+            -scheme Sum \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=YES \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: Package DMG
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          DMG_NAME="Sum-${VERSION}-macOS.dmg"
+          APP_PATH="build/DerivedData/Build/Products/Release/Sum.app"
+
+          codesign --force --deep --sign - "${APP_PATH}"
+
+          rm -rf build/dmg "${DMG_NAME}" "${DMG_NAME}.sha256"
+          mkdir -p build/dmg
+          cp -R "${APP_PATH}" build/dmg/
+          ln -s /Applications build/dmg/Applications
+
+          hdiutil create \
+            -volname "sum." \
+            -srcfolder build/dmg \
+            -ov \
+            -format UDZO \
+            "${DMG_NAME}"
+
+          shasum -a 256 "${DMG_NAME}" > "${DMG_NAME}.sha256"
+          ls -lh "${DMG_NAME}" "${DMG_NAME}.sha256"
+
+          echo "DMG_NAME=${DMG_NAME}" >> "$GITHUB_ENV"
+
+      - name: Upload DMG to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" "${DMG_NAME}" "${DMG_NAME}.sha256" --clobber
+          else
+            gh release create "${RELEASE_TAG}" "${DMG_NAME}" "${DMG_NAME}.sha256" \
+              --title "${RELEASE_TAG}" \
+              --generate-notes
+          fi

@@ -1,0 +1,116 @@
+name: Sum
+options:
+  bundleIdPrefix: com.polcabezas
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+
+packages:
+  SumCore:
+    path: Packages/SumCore
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+
+targets:
+  Sum:
+    type: application
+    supportedDestinations:
+      - iOS
+      - macOS
+    sources:
+      - path: Sum
+        excludes:
+          - "Resources/*.entitlements"
+          - "Resources/Info-*.plist"
+          - "Resources/BrowserExtension/**"
+          - "Tracking/macOS/**"
+          - "Views/MenuBar/**"
+          - "LiveActivity/**"
+      - path: Sum/LiveActivity
+        destinationFilters:
+          - iOS
+      - path: Sum/Tracking/macOS
+        destinationFilters:
+          - macOS
+      # The browser extension, copied whole into the Mac app for the user to load in Search, Arc or Chrome.
+      - path: Sum/Resources/BrowserExtension
+        type: folder
+        buildPhase: resources
+        destinationFilters:
+          - macOS
+      - path: Sum/Views/MenuBar
+        destinationFilters:
+          - macOS
+    dependencies:
+      - package: SumCore
+      - target: SumWidgets
+        embed: true
+        destinationFilters:
+          - iOS
+    # The Google OAuth client ID comes from Config/Google.xcconfig, which is gitignored (docs/google-calendar-setup.md).
+    configFiles:
+      Debug: Config/Sum.xcconfig
+      Release: Config/Sum.xcconfig
+    settings:
+      base:
+        PRODUCT_NAME: Sum
+        PRODUCT_BUNDLE_IDENTIFIER: com.polcabezas.sum
+        INFOPLIST_FILE[sdk=macosx*]: Sum/Resources/Info-macOS.plist
+        INFOPLIST_FILE[sdk=iphone*]: Sum/Resources/Info-iOS.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../Frameworks"
+        ENABLE_HARDENED_RUNTIME[sdk=macosx*]: NO
+        COMBINE_HIDPI_IMAGES[sdk=macosx*]: YES
+
+  SumWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: SumWidgets
+        excludes:
+          - "Info.plist"
+      - path: Sum/LiveActivity/FocusActivityAttributes.swift
+      - path: Sum/LiveActivity/FocusLiveActivityIntents.swift
+    settings:
+      base:
+        PRODUCT_NAME: SumWidgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.polcabezas.sum.widgets
+        INFOPLIST_FILE: SumWidgets/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SUM_WIDGET_EXTENSION"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+
+schemes:
+  Sum:
+    build:
+      targets:
+        Sum: all
+    run:
+      config: Debug
+    archive:
+      config: Release

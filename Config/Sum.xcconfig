@@ -1,0 +1,10 @@
+// Build settings for the sum. app target, read before project.yml's own.
+//
+// Google Calendar: the OAuth client ID lives in Google.xcconfig next to this file. That file is gitignored, so
+// copy Google.xcconfig.example to Google.xcconfig and fill it in (docs/google-calendar-setup.md). Without it the
+// app builds as usual and Settings > Integrations says Google isn't set up yet.
+
+SUM_GOOGLE_CLIENT_ID =
+
+#include? "Google.xcconfig"
+#include? "Local.xcconfig"
